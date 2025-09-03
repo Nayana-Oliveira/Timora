@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timora</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍅</text></svg>">
+</head>
+<body>
+
+    <div class="container">
+        <button id="settings-btn" class="settings-btn">⚙️</button>
+        <h1>Timer Pomodoro</h1>
+        
+        <div class="timer-card">
+            <div class="progress-ring">
+                <svg class="progress-ring__svg" width="220" height="220">
+                   <circle class="progress-ring__circle-bg" stroke-width="8" fill="transparent" r="100" cx="110" cy="110"/>
+                   <circle id="progress-circle" class="progress-ring__circle" stroke-width="8" fill="transparent" r="100" cx="110" cy="110"/>
+                </svg>
+            </div>
+            <div class="timer-content">
+                <p id="status-label">Foco</p>
+                <h2 id="timer-display">25:00</h2>
+            </div>
+        </div>
+
+        <div class="buttons-container">
+            <button id="start-btn" class="btn">▶ Iniciar</button>
+            <button id="pause-btn" class="btn">❚❚ Pausar</button>
+            <button id="reset-btn" class="btn">⟳ Reiniciar</button>
+        </div>
+        
+        <div class="cycles-container">
+            <h3>Ciclos Concluídos:</h3>
+            <div id="cycle-counter"></div>
+        </div>
+    </div>
+
+    <dialog id="settings-modal">
+        <form id="settings-form">
+            <h2>Configurações</h2>
+            <div class="form-group">
+                <label for="focus-duration">Foco (minutos)</label>
+                <input type="number" id="focus-duration" min="1" value="25">
+            </div>
+            <div class="form-group">
+                <label for="short-break-duration">Descanso Curto (minutos)</label>
+                <input type="number" id="short-break-duration" min="1" value="5">
+            </div>
+            <div class="form-group">
+                <label for="long-break-duration">Descanso Longo (minutos)</label>
+                <input type="number" id="long-break-duration" min="1" value="15">
+            </div>
+             <div class="form-group">
+                <label for="cycles-until-long-break">Ciclos para Descanso Longo</label>
+                <input type="number" id="cycles-until-long-break" min="1" value="4">
+            </div>
+            <div class="modal-actions">
+                <button type="button" id="cancel-settings-btn">Cancelar</button>
+                <button type="submit">Salvar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <audio id="alert-sound" src="alert.mp3" preload="auto"></audio>
+    <script src="script.js"></script>
+</body>
+</html>
